@@ -1,0 +1,23 @@
+services:
+  - type: worker
+    name: premium-video-downloader
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        value: "6397224347"
+      - key: DB_PATH
+        value: /var/data/bot.db
+      - key: DOWNLOAD_DIR
+        value: /var/data/downloads
+      - key: MAX_FILE_MB
+        value: "1800"
+      - key: MAX_HEIGHT
+        value: "2160"
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
