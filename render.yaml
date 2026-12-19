@@ -1,0 +1,25 @@
+services:
+  - type: web            # Worker না থাকলে web ই ব্যবহার করুন; PORT পেলে বট নিজেই health server চালায়
+    name: premium-video-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        value: "6397224347"
+      - key: MAX_FILE_MB
+        value: "49"
+      - key: MAX_HEIGHT
+        value: "1080"
+      - key: DB_PATH
+        value: bot.db
+      - key: DOWNLOAD_DIR
+        value: downloads
+    # Database স্থায়ী রাখতে (paid plan): নিচের তিন লাইন চালু করুন এবং DB_PATH=/var/data/bot.db দিন
+    # disk:
+    #   name: bot-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
